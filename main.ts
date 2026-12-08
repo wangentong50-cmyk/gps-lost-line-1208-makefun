@@ -18,6 +18,12 @@ if (LINE.includes("\n") || LINE.trim() !== LINE) {
 const wordCount = LINE.split(/\s+/).length;
 console.log(`Gate check passed: ${LINE.length} chars, ${wordCount} words.`);
 
+// The joke needs both halves: a real instruction and the admission.
+if (!LINE.startsWith("In 300 metres") || !LINE.includes("lost the route")) {
+  throw new Error("GPS line lost its instruction or its admission");
+}
+console.log("Voice check passed: instruction first, confession second.");
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
